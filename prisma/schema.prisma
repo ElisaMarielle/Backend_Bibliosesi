@@ -14,6 +14,7 @@ model Usuarios {
   rm          Int           @unique
   senha       String
   funcao      Funcao
+  fotoPerfil        String?
   emprestimos Emprestimos[]
   fila        Fila[]
   feedbacks   Feedbacks[]

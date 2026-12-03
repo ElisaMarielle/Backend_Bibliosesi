@@ -3,11 +3,18 @@ const bcrypt = require('bcrypt');
 
 const cadastrar = async (req, res) => {
     try {
-        const data = req.body;
-        data.senha = await bcrypt.hash(data.senha, 10);
+        const { nome, email, senha, rm } = req.body;
 
-        const item = await prisma.usuarios.create({ data });
-        const { senha, ...usuario } = item;
+        const item = await prisma.usuarios.create({
+            data: {
+                nome,
+                email,
+                rm,
+                senha: await bcrypt.hash(senha, 10),
+                funcao: "ALUNO"   // quem se cadastra sempre é aluno
+            }
+        });
+        const { senha: _, ...usuario } = item;
 
         res.status(201).json(usuario);
     } catch (err) {
@@ -49,8 +56,8 @@ const atualizar = async (req, res) => {
             return res.status(403).json({ mensagem: "Acesso não autorizado." });
         }
         const permitidos = req.usuario.funcao === "ADM"
-            ? ["nome", "email", "rm", "funcao"]
-            : ["rm"];
+        ? ["nome", "email", "rm", "funcao", "fotoPerfil"]
+        : ["rm", "fotoPerfil"];
         const data = Object.fromEntries(
             Object.entries(req.body || {}).filter(([chave]) => permitidos.includes(chave))
         );
@@ -63,8 +70,8 @@ const atualizar = async (req, res) => {
             where: { id },
             data,
             select: {
-                id: true, nome: true, email: true, rm: true, funcao: true
-            }
+            id: true, nome: true, email: true, rm: true, funcao: true, fotoPerfil: true
+        }
         });
 
         return res.status(200).json(item);

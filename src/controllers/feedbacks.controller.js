@@ -43,10 +43,7 @@ const cadastrar = async (req, res) => {
             },
             include: {
                 usuario: {
-                    select: {
-                        id: true,
-                        nome: true
-                    }
+                    select: { id: true, nome: true, foto: true }
                 }
             }
         });
@@ -82,10 +79,7 @@ const listar = async (req, res) => {
             where: filtro,
             include: {
                 usuario: {
-                    select: {
-                        id: true,
-                        nome: true
-                    }
+                    select: { id: true, nome: true, foto: true }
                 }
             },
             orderBy: {
@@ -112,10 +106,7 @@ const buscar = async (req, res) => {
             where: { id },
             include: {
                 usuario: {
-                    select: {
-                        id: true,
-                        nome: true
-                    }
+                    select: { id: true, nome: true, foto: true }
                 }
             }
         });
